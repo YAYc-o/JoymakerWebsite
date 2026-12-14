@@ -14,6 +14,7 @@ class PesananItems extends Model
         'variasi_id',
         'jumlah',
         'harga_modal_saat_transaksi',
+        'harga_pokok_saat_transaksi',
         'harga_jual_saat_transaksi',
         'warna_saat_transaksi',
         'ukuran_saat_transaksi',

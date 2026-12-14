@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Pesanan;
 use App\Models\PesananPelanggan;
 use App\Models\ProdukToko;
+use App\Models\Preorder;
 use App\Models\StokPenjual;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -31,6 +32,16 @@ class DashboardController extends Controller
         $finishedOrders = $salesQuery->get();
         $totalPemasukan = (int) $finishedOrders->sum('total_harga');
         $totalModal = (int) $finishedOrders->sum(fn ($order) => $order->items->sum(fn ($item) => $item->harga_modal_saat_transaksi * $item->jumlah));
+        $preorderQuery = Preorder::where('penjual_user_id', auth()->id())->where('status', 'selesai')->whereNotNull('diterima_pelanggan_at')->whereNotNull('bukti_pelunasan');
+        if ($period === 'hari') {
+            $preorderQuery->whereDate('updated_at', today());
+        } elseif ($period === 'tahun') {
+            $preorderQuery->whereYear('updated_at', now()->year);
+        } else {
+            $preorderQuery->whereMonth('updated_at', now()->month)->whereYear('updated_at', now()->year);
+        }
+        $preorderCommission = (int) $preorderQuery->get(['total_harga'])->sum(fn ($item) => (int) floor($item->total_harga * 0.30));
+        $totalPemasukan += $preorderCommission;
         $totalKeuntungan = $totalPemasukan - $totalModal;
         $jumlahPesanan = PesananPelanggan::where('penjual_user_id', auth()->id())->count();
         $pesananMenunggu = PesananPelanggan::where('penjual_user_id', auth()->id())->whereIn('status', ['pending', 'diproses'])->count();
@@ -86,9 +97,37 @@ class DashboardController extends Controller
             }
         }
 
+        $completedPreordersQuery = Preorder::where('penjual_user_id', auth()->id())->where('status', 'selesai')->whereNotNull('diterima_pelanggan_at')->whereNotNull('bukti_pelunasan');
+        if ($period === 'hari') {
+            $completedPreordersQuery->whereDate('updated_at', '>=', today()->subDays(6));
+        } elseif ($period === 'tahun') {
+            $completedPreordersQuery->whereYear('updated_at', now()->year);
+        } else {
+            $completedPreordersQuery->whereMonth('updated_at', now()->month)->whereYear('updated_at', now()->year);
+        }
+        $completedPreorders = $completedPreordersQuery->get(['total_harga', 'updated_at']);
+        foreach ($completedPreorders as $preorder) {
+            $commission = (int) floor($preorder->total_harga * 0.30);
+            if ($period === 'hari') {
+                $key = $preorder->updated_at->format('Y-m-d');
+                $label = $preorder->updated_at->format('d/m');
+            } elseif ($period === 'tahun') {
+                $key = $preorder->updated_at->format('Y-m');
+                $label = $preorder->updated_at->translatedFormat('M');
+            } else {
+                $key = $preorder->updated_at->format('Y-m-d');
+                $label = $preorder->updated_at->format('d');
+            }
+            $index = array_search($label, $chartLabels, true);
+            if ($index !== false) {
+                $chartValues[$index] += $commission;
+            }
+        }
+
         return view('penjual.dashboard', compact(
             'period',
             'totalPemasukan',
+            'preorderCommission',
             'totalModal',
             'totalKeuntungan',
             'jumlahPesanan',

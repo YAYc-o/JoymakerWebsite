@@ -6,14 +6,17 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Pabrik\DashboardController as PabrikDashboardController;
 use App\Http\Controllers\Pabrik\PesananController as PabrikPesananController;
 use App\Http\Controllers\Pabrik\ProdukController as PabrikProdukController;
+use App\Http\Controllers\Pabrik\PreorderController as PabrikPreorderController;
 use App\Http\Controllers\Pelanggan\CheckoutController;
 use App\Http\Controllers\Pelanggan\KatalogController;
 use App\Http\Controllers\Pelanggan\KeranjangController;
 use App\Http\Controllers\Pelanggan\RiwayatPesananController;
+use App\Http\Controllers\Pelanggan\PreorderController as PelangganPreorderController;
 use App\Http\Controllers\Penjual\DashboardController as PenjualDashboardController;
 use App\Http\Controllers\Penjual\PembelianController;
 use App\Http\Controllers\Penjual\PesananPelangganController;
 use App\Http\Controllers\Penjual\TokoController;
+use App\Http\Controllers\Penjual\PreorderController as PenjualPreorderController;
 use App\Http\Controllers\UserController;
 use App\Models\ProdukToko;
 use App\Models\ProdukVariasi;
@@ -149,6 +152,12 @@ Route::middleware(['auth', 'role:pelanggan'])->prefix('akun')->name('pelanggan.'
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/pesanan', [RiwayatPesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [RiwayatPesananController::class, 'show'])->name('pesanan.show');
+    Route::get('/preorder', [PelangganPreorderController::class, 'index'])->name('preorder.index');
+    Route::get('/preorder/buat', [PelangganPreorderController::class, 'create'])->name('preorder.create');
+    Route::post('/preorder', [PelangganPreorderController::class, 'store'])->name('preorder.store');
+    Route::get('/preorder/{preorder}', [PelangganPreorderController::class, 'show'])->name('preorder.show');
+    Route::post('/preorder/{preorder}/dp', [PelangganPreorderController::class, 'payDp'])->name('preorder.dp');
+    Route::post('/preorder/{preorder}/terima', [PelangganPreorderController::class, 'confirmReceived'])->name('preorder.terima');
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -162,6 +171,9 @@ Route::middleware(['auth', 'role:pabrik'])->prefix('pabrik')->name('pabrik.')->g
     Route::get('/pesanan', [PabrikPesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}/edit', [PabrikPesananController::class, 'edit'])->name('pesanan.edit');
     Route::put('/pesanan/{pesanan}', [PabrikPesananController::class, 'update'])->name('pesanan.update');
+    Route::get('/preorder', [PabrikPreorderController::class, 'index'])->name('preorder.index');
+    Route::get('/preorder/{preorder}', [PabrikPreorderController::class, 'show'])->name('preorder.show');
+    Route::patch('/preorder/{preorder}', [PabrikPreorderController::class, 'update'])->name('preorder.update');
 });
 
 Route::middleware(['auth', 'role:penjual'])->prefix('penjual')->name('penjual.')->group(function () {
@@ -176,4 +188,7 @@ Route::middleware(['auth', 'role:penjual'])->prefix('penjual')->name('penjual.')
     Route::get('/pesanan', [PesananPelangganController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [PesananPelangganController::class, 'show'])->name('pesanan.show');
     Route::patch('/pesanan/{pesanan}', [PesananPelangganController::class, 'update'])->name('pesanan.update');
+    Route::get('/preorder', [PenjualPreorderController::class, 'index'])->name('preorder.index');
+    Route::get('/preorder/{preorder}', [PenjualPreorderController::class, 'show'])->name('preorder.show');
+    Route::patch('/preorder/{preorder}', [PenjualPreorderController::class, 'update'])->name('preorder.update');
 });

@@ -329,3 +329,448 @@ body.joymaker-workspace .variation-row {
     border-radius: 9px;
     background: #F8F9FA;
 }
+
+
+body.joymaker-workspace .preorder-workspace {
+    --preorder-ink: #202020;
+    --preorder-muted: #777777;
+    --preorder-border: #E7E7E7;
+    --preorder-soft: #F7F7F7;
+    max-width: 1320px;
+    padding-top: 30px !important;
+    padding-bottom: 44px !important;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-page-heading,
+body.joymaker-workspace .preorder-workspace .preorder-detail-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-eyebrow {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #888888;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.25px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-page-heading h2,
+body.joymaker-workspace .preorder-workspace .preorder-detail-heading h2 {
+    margin: 0 0 7px;
+    color: var(--preorder-ink);
+    font-size: clamp(23px, 2vw, 29px);
+    font-weight: 700;
+    letter-spacing: -.8px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-page-heading p,
+body.joymaker-workspace .preorder-workspace .preorder-detail-heading p {
+    margin: 0;
+    color: var(--preorder-muted);
+    font-size: 13px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-heading-count {
+    min-width: 116px;
+    padding: 12px 16px;
+    border: 1px solid var(--preorder-border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    text-align: right;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-heading-count span,
+body.joymaker-workspace .preorder-workspace .preorder-heading-count strong {
+    display: block;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-heading-count span {
+    color: var(--preorder-muted);
+    font-size: 11px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-heading-count strong {
+    margin-top: 2px;
+    color: var(--preorder-ink);
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-table-card,
+body.joymaker-workspace .preorder-workspace .preorder-panel {
+    overflow: hidden;
+    border: 1px solid var(--preorder-border);
+    border-radius: 13px;
+    background: #FFFFFF;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .025);
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-table-heading h5,
+body.joymaker-workspace .preorder-workspace .preorder-panel-heading h5 {
+    margin: 0;
+    color: var(--preorder-ink);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-table-heading p {
+    margin: 4px 0 0;
+    color: var(--preorder-muted);
+    font-size: 12px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-total-label,
+body.joymaker-workspace .preorder-workspace .preorder-panel-caption {
+    color: #888888;
+    font-size: 11px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-table thead th {
+    padding: 13px 17px;
+    background: #F8F8F8;
+    color: #777777;
+    border-bottom: 1px solid var(--preorder-border);
+    font-size: 10px;
+    letter-spacing: .65px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-table tbody td {
+    padding: 16px 17px;
+    color: #555555;
+    border-color: #EEEEEE;
+    font-size: 12px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-code,
+body.joymaker-workspace .preorder-workspace .preorder-person,
+body.joymaker-workspace .preorder-workspace .preorder-spec-main,
+body.joymaker-workspace .preorder-workspace .preorder-spec-sub {
+    display: block;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-code {
+    color: #222222;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-person,
+body.joymaker-workspace .preorder-workspace .preorder-spec-main,
+body.joymaker-workspace .preorder-workspace .preorder-quantity {
+    color: #333333;
+    font-weight: 650;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-spec-sub {
+    margin-top: 4px;
+    color: #888888;
+    font-size: 11px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-status-pill {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #E5E5E5;
+    border-radius: 20px;
+    background: #F7F7F7;
+    color: #555555;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-status-pill.is-progress {
+    border-color: #D7D7D7;
+    background: #EEEEEE;
+    color: #333333;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-status-pill.is-complete {
+    border-color: #D9E2DC;
+    background: #F1F5F2;
+    color: #52665A;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #222222 !important;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-view-link:hover {
+    color: #777777 !important;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-empty-state {
+    display: flex;
+    min-height: 230px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    text-align: center;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-empty-icon,
+body.joymaker-workspace .preorder-workspace .preorder-complete-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+    place-items: center;
+    border-radius: 50%;
+    background: #F3F3F3;
+    color: #555555;
+    font-size: 19px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-empty-state strong {
+    color: #222222;
+    font-size: 14px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-empty-state p {
+    margin: 5px 0 0;
+    color: #888888;
+    font-size: 12px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-pagination {
+    margin-top: 20px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    color: #666666 !important;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-back-link:hover {
+    color: #111111 !important;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-detail-heading {
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--preorder-border);
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-detail-heading p strong {
+    color: #333333;
+    font-weight: 650;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-detail-layout {
+    margin-top: 24px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 67px;
+    padding: 17px 21px;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-panel-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-panel-index {
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 7px;
+    background: #F1F1F1;
+    color: #555555;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-panel-body {
+    padding: 22px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-spec-grid div {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-spec-grid span,
+body.joymaker-workspace .preorder-workspace .preorder-description-block > span,
+body.joymaker-workspace .preorder-workspace .preorder-note-card > span,
+body.joymaker-workspace .preorder-workspace .preorder-current-status > span {
+    display: block;
+    margin-bottom: 6px;
+    color: #888888;
+    font-size: 11px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-spec-grid strong {
+    color: #292929;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-description-block {
+    padding-top: 20px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-description-block p,
+body.joymaker-workspace .preorder-workspace .preorder-note-card p {
+    margin: 0;
+    color: #555555;
+    font-size: 12px;
+    line-height: 1.75;
+    white-space: pre-line;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-note-card {
+    margin-top: 18px;
+    padding: 14px 15px;
+    border: 1px solid #E7E7E7;
+    border-radius: 9px;
+    background: #FAFAFA;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-note-card > span {
+    color: #555555;
+    font-weight: 700;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-note-card.factory {
+    border-left: 3px solid #777777;
+    background: #F6F6F6;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-current-status {
+    padding: 14px 15px;
+    border: 1px solid #E8E8E8;
+    border-radius: 9px;
+    background: #F8F8F8;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-current-status strong {
+    display: block;
+    color: #292929;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-production-form {
+    margin-top: 22px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-production-form .form-label {
+    color: #444444;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-production-form .form-control,
+body.joymaker-workspace .preorder-workspace .preorder-production-form .form-select {
+    border-color: #DDDDDD;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-field-hint {
+    display: block;
+    margin-top: 7px;
+    color: #888888;
+    font-size: 10px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-complete-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid #E7E7E7;
+    border-radius: 10px;
+    background: #FAFAFA;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-complete-message strong {
+    color: #292929;
+    font-size: 13px;
+}
+
+body.joymaker-workspace .preorder-workspace .preorder-complete-message p {
+    margin: 5px 0 0;
+    color: #777777;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+body.joymaker-workspace .preorder-workspace .alert {
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+@media (max-width: 767.98px) {
+    body.joymaker-workspace .preorder-workspace .preorder-page-heading,
+    body.joymaker-workspace .preorder-workspace .preorder-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body.joymaker-workspace .preorder-workspace .preorder-heading-count {
+        width: 100%;
+        text-align: left;
+    }
+
+    body.joymaker-workspace .preorder-workspace .preorder-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body.joymaker-workspace .preorder-workspace .preorder-panel-body {
+        padding: 17px;
+    }
+}

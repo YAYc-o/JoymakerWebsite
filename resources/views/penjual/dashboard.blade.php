@@ -9,7 +9,8 @@
         <form method="GET" class="d-flex align-items-center gap-2"><label class="small text-secondary">Periode</label><select name="periode" class="form-select" onchange="this.form.submit()"><option value="hari" @selected($period === 'hari')>Hari Ini</option><option value="bulan" @selected($period === 'bulan')>Bulan Ini</option><option value="tahun" @selected($period === 'tahun')>Tahun Ini</option></select></form>
     </div>
     <div class="row g-4 mb-4">
-        <div class="col-md-6 col-xl-3"><div class="card card-lg h-100"><div class="card-body"><div class="text-secondary">Total Pemasukan</div><div class="fs-3 fw-bold">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</div><small class="text-secondary">Pesanan selesai</small></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card card-lg h-100"><div class="card-body"><div class="text-secondary">Total Pemasukan</div><div class="fs-3 fw-bold">Rp {{ number_format($totalPemasukan, 0, ',', '.') }}</div><small class="text-secondary">Termasuk komisi pesanan khusus 30%</small></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card card-lg h-100"><div class="card-body"><div class="text-secondary">Komisi Pesanan Khusus (30%)</div><div class="fs-3 fw-bold">Rp {{ number_format($preorderCommission, 0, ',', '.') }}</div><small class="text-secondary">Setelah pelanggan menerima dan melunasi pesanan</small></div></div></div>
         <div class="col-md-6 col-xl-3"><div class="card card-lg h-100"><div class="card-body"><div class="text-secondary">Total Modal</div><div class="fs-3 fw-bold">Rp {{ number_format($totalModal, 0, ',', '.') }}</div><small class="text-secondary">Modal produk terjual</small></div></div></div>
         <div class="col-md-6 col-xl-3"><div class="card card-lg h-100"><div class="card-body"><div class="text-secondary">Keuntungan Kotor</div><div class="fs-3 fw-bold">Rp {{ number_format($totalKeuntungan, 0, ',', '.') }}</div><small class="text-secondary">Pemasukan dikurangi modal</small></div></div></div>
         <div class="col-md-6 col-xl-3"><div class="card card-lg h-100"><div class="card-body"><div class="text-secondary">Pesanan Pelanggan</div><div class="fs-3 fw-bold">{{ number_format($jumlahPesanan) }}</div><small class="text-secondary">{{ $pesananMenunggu }} perlu diproses</small></div></div></div>
@@ -37,7 +38,7 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('vendor/apexcharts/apexcharts.min.js') }}"></script>
+<script src="{{ asset('admin-assets/libs/apexcharts/apexcharts.min.js') }}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const element = document.querySelector('#sales-chart');

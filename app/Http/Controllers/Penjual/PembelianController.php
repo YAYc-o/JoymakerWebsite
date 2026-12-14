@@ -80,6 +80,7 @@ class PembelianController extends Controller
                 'variasi_id' => $variation->id,
                 'jumlah' => $data['jumlah'],
                 'harga_modal_saat_transaksi' => $produk->harga_jual,
+                'harga_pokok_saat_transaksi' => $produk->harga_modal,
                 'harga_jual_saat_transaksi' => $produk->harga_jual,
                 'warna_saat_transaksi' => $variation->warna,
                 'ukuran_saat_transaksi' => $variation->ukuran,

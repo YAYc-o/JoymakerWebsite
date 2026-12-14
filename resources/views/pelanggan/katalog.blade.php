@@ -11,6 +11,11 @@
             <h1>Katalog Kaos Polos</h1>
             <p class="text-secondary mb-0">Pilih kaos berdasarkan bahan, warna, dan ukuran yang tersedia.</p>
         </div>
+        @auth
+            @if(auth()->user()->role === 'pelanggan')
+                <a href="{{ route('pelanggan.preorder.create') }}" class="btn btn-dark px-4 py-3"><iconify-icon icon="mdi:tshirt-crew-outline" class="me-2"></iconify-icon>Pesanan Khusus</a>
+            @endif
+        @endauth
     </div>
 
     @if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif

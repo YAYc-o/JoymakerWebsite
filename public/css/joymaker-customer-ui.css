@@ -850,3 +850,374 @@ body:has(.joymaker-customer-page) .joymaker-customer-navbar img {
     background: #F5F4F4 !important;
     color: #565656 !important;
 }
+
+.preorder-page { --preorder-ink: #171717; }
+.preorder-intro h1, .preorder-page h1 { color: #171717; font-weight: 700; letter-spacing: -0.04em; }
+.preorder-intro h1 { margin: 8px 0 10px; }
+.preorder-form-card, .preorder-info-card { height: 100%; padding: 30px; border: 1px solid #e8e8e8; border-radius: 16px; background: #fff; box-shadow: 0 12px 35px rgba(0,0,0,.045); }
+.preorder-card-heading { display: flex; align-items: center; gap: 15px; margin-bottom: 28px; }
+.preorder-step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #171717; color: #fff; font-weight: 700; }
+.preorder-card-heading h4 { margin: 0 0 4px; font-size: 20px; }
+.preorder-card-heading p { margin: 0; color: #777; font-size: 13px; }
+.preorder-form-card .form-label { color: #252525; font-size: 13px; font-weight: 600; }
+.preorder-form-card .form-control, .preorder-form-card .form-select { min-height: 48px; border-color: #dedede; border-radius: 8px; box-shadow: none; }
+.preorder-form-card textarea.form-control { min-height: 125px; padding-top: 12px; }
+.preorder-form-card .form-control:focus, .preorder-form-card .form-select:focus { border-color: #222; box-shadow: 0 0 0 3px rgba(0,0,0,.07); }
+.preorder-info-card { background: #f8f8f6; }
+.preorder-info-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 14px; background: #171717; color: #fff; font-size: 25px; }
+.preorder-info-card h5 { font-weight: 700; margin-bottom: 22px; }
+.preorder-steps { list-style: none; padding: 0; margin: 0; counter-reset: preorder; }
+.preorder-steps li { position: relative; padding: 0 0 22px 42px; counter-increment: preorder; }
+.preorder-steps li:before { content: counter(preorder, decimal-leading-zero); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e9e9e6; color: #222; font-size: 10px; font-weight: 700; }
+.preorder-steps li:not(:last-child):after { content: ''; position: absolute; top: 34px; left: 14px; width: 1px; height: calc(100% - 36px); background: #d7d7d3; }
+.preorder-steps strong, .preorder-steps span { display: block; }
+.preorder-steps strong { font-size: 14px; margin-bottom: 3px; }
+.preorder-steps span { color: #777; font-size: 12px; line-height: 1.6; }
+.preorder-note { padding: 13px 15px; border-radius: 9px; background: #efefec; color: #555; font-size: 12px; line-height: 1.6; }
+.preorder-list { display: grid; gap: 12px; }
+.preorder-list-item { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 24px; border: 1px solid #e8e8e8; border-radius: 13px; color: #171717; text-decoration: none; background: #fff; transition: border-color .2s, transform .2s; }
+.preorder-list-item:hover { border-color: #999; transform: translateY(-2px); color: #171717; }
+.preorder-list-item h5 { margin: 6px 0; font-size: 16px; font-weight: 700; }
+.preorder-code { color: #777; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.preorder-status { display: inline-block; padding: 7px 11px; border-radius: 30px; background: #f0f0ed; color: #333; font-size: 11px; font-weight: 700; text-transform: capitalize; }
+.preorder-status.large { padding: 10px 15px; }
+.preorder-empty { padding: 65px 20px; text-align: center; border: 1px dashed #d7d7d7; border-radius: 14px; background: #fff; }
+.preorder-empty iconify-icon { font-size: 42px; color: #777; }
+.preorder-empty h5 { margin: 14px 0 7px; font-weight: 700; }
+.preorder-back { color: #333; text-decoration: none; font-size: 13px; }
+.preorder-detail-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; }
+.preorder-detail-head h1 { margin: 6px 0; }
+.preorder-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
+.preorder-detail-grid small, .joymaker-profile-detail-card small { display: block; margin-bottom: 6px; color: #888; font-size: 12px; }
+.preorder-detail-grid strong { display: block; font-size: 15px; }
+.preorder-price-row { display: flex; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid #e8e8e8; font-size: 13px; }
+.preorder-price-row strong { text-align: right; }
+.preorder-workspace .card { border: 1px solid #e9e9e9; border-radius: 13px; box-shadow: 0 8px 28px rgba(0,0,0,.035); }
+.preorder-workspace .card-header { padding: 18px 22px; background: #fff; border-bottom: 1px solid #eee; }
+.preorder-workspace .card-body { padding: 24px; }
+
+.joymaker-profile-page { max-width: 1120px; }
+.joymaker-profile-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; }
+.joymaker-profile-heading h1 { margin: 7px 0; color: #171717; font-weight: 700; letter-spacing: -.04em; }
+.joymaker-profile-summary { padding: 32px 27px 25px; border-radius: 17px; background: #171717; color: #fff; box-shadow: 0 15px 35px rgba(0,0,0,.12); }
+.joymaker-profile-avatar { display: grid; place-items: center; width: 76px; height: 76px; margin-bottom: 22px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: #fff; color: #171717; font-size: 32px; font-weight: 700; }
+.joymaker-profile-label { color: #aaa; font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+.joymaker-profile-summary h3 { margin: 8px 0 4px; font-size: 23px; font-weight: 700; }
+.joymaker-profile-summary > p { color: #bbb; font-size: 13px; overflow-wrap: anywhere; }
+.joymaker-profile-divider { height: 1px; margin: 23px 0; background: rgba(255,255,255,.15); }
+.joymaker-profile-summary-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 18px; }
+.joymaker-profile-summary-row span { color: #aaa; font-size: 11px; }
+.joymaker-profile-summary-row span iconify-icon { margin-right: 5px; font-size: 15px; vertical-align: middle; }
+.joymaker-profile-summary-row strong { font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.joymaker-profile-preorder-link { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; padding: 14px 15px; border: 1px solid rgba(255,255,255,.2); border-radius: 9px; color: #fff; text-decoration: none; font-size: 13px; }
+.joymaker-profile-preorder-link iconify-icon { font-size: 18px; vertical-align: middle; }
+.joymaker-profile-preorder-link:hover { background: #fff; color: #171717; }
+.joymaker-profile-detail-card { padding: 27px; border: 1px solid #e9e9e9; border-radius: 15px; background: #fff; box-shadow: 0 9px 28px rgba(0,0,0,.035); }
+.joymaker-profile-section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 17px; border-bottom: 1px solid #eee; }
+.joymaker-profile-section-heading > div { display: flex; align-items: center; gap: 12px; }
+.joymaker-profile-section-heading > div > span { color: #999; font-size: 11px; font-weight: 700; }
+.joymaker-profile-section-heading h5 { margin: 0; font-size: 17px; font-weight: 700; }
+.joymaker-profile-section-heading a { color: #171717; font-size: 12px; font-weight: 700; text-decoration: none; }
+.joymaker-profile-detail-card strong { display: block; color: #222; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.joymaker-account-status { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 30px; background: #f0f4ef; color: #426344 !important; font-size: 11px !important; }
+.joymaker-account-status i { width: 6px; height: 6px; border-radius: 50%; background: #4b8a50; }
+.joymaker-profile-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
+@media (max-width: 767px) { .preorder-form-card, .preorder-info-card { padding: 22px; } .preorder-list-item { align-items: flex-start; flex-direction: column; } .preorder-list-item > div:last-child { text-align: left !important; } .joymaker-profile-summary { padding: 25px; } .joymaker-profile-detail-card { padding: 22px; } }
+
+:root {
+    --po-white: #FFFFFF;
+    --po-bg: #F8F9FA;
+    --po-soft: #F5F4F4;
+    --po-border: #DDDDDD;
+    --po-border-strong: #D3D4D5;
+    --po-muted: #979797;
+    --po-secondary: #6A6A6A;
+    --po-dark: #565656;
+    --po-black: #000000;
+}
+
+.preorder-workspace {
+    color: var(--po-black);
+    padding-top: 30px;
+    padding-bottom: 56px;
+}
+
+.preorder-workspace > .d-flex:first-child,
+.preorder-workspace > .mb-4:first-child {
+    padding: 26px 30px;
+    border: 1px solid var(--po-border-strong);
+    border-radius: 18px;
+    background: linear-gradient(125deg, #F5F4F4 0%, #FFFFFF 58%, #D3D4D5 150%);
+}
+
+.preorder-workspace h1,
+.preorder-workspace h2,
+.preorder-workspace h3,
+.preorder-workspace h4,
+.preorder-workspace h5 {
+    color: var(--po-black);
+    letter-spacing: -.025em;
+}
+
+.preorder-workspace .card {
+    overflow: hidden;
+    border: 1px solid var(--po-border-strong);
+    border-radius: 16px;
+    background: var(--po-white);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .055);
+}
+
+.preorder-workspace .card-header {
+    padding: 18px 22px;
+    color: var(--po-white);
+    background: var(--po-dark);
+    border-bottom: 0;
+}
+
+.preorder-workspace .card-header h5 {
+    color: var(--po-white);
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.preorder-workspace .card-body {
+    padding: 24px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);
+}
+
+.preorder-workspace .form-control,
+.preorder-workspace .form-select {
+    min-height: 45px;
+    border: 1px solid var(--po-border-strong);
+    border-radius: 9px;
+    background-color: var(--po-white);
+    color: var(--po-black);
+}
+
+.preorder-workspace .form-control:focus,
+.preorder-workspace .form-select:focus {
+    border-color: var(--po-dark);
+    box-shadow: 0 0 0 .2rem rgba(86, 86, 86, .13);
+}
+
+.preorder-workspace .btn-dark,
+.preorder-workspace .btn-outline-dark {
+    min-height: 43px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.preorder-workspace .btn-dark {
+    background: var(--po-black);
+    border-color: var(--po-black);
+}
+
+.preorder-workspace .btn-dark:hover {
+    background: var(--po-dark);
+    border-color: var(--po-dark);
+}
+
+.preorder-workspace .btn-outline-dark:hover {
+    color: var(--po-white);
+    background: var(--po-dark);
+    border-color: var(--po-dark);
+}
+
+.preorder-workspace .table thead th {
+    padding: 14px 16px;
+    color: var(--po-white);
+    background: var(--po-dark);
+    border-bottom: 0;
+    font-size: .78rem;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.preorder-workspace .table tbody td {
+    padding: 15px 16px;
+    border-color: var(--po-border);
+    vertical-align: middle;
+}
+
+.preorder-workspace .table tbody tr:nth-child(even) {
+    background: var(--po-bg);
+}
+
+.preorder-workspace .badge {
+    padding: 7px 10px;
+    border-radius: 30px;
+    font-weight: 600;
+    letter-spacing: .01em;
+}
+
+.preorder-workspace .preorder-note-box {
+    padding: 15px 17px;
+    border: 1px solid var(--po-border-strong);
+    border-left: 4px solid var(--po-dark);
+    border-radius: 10px;
+    background: var(--po-soft);
+}
+
+.preorder-workspace .preorder-note-box.factory {
+    border-left-color: var(--po-black);
+    background: #D3D4D5;
+}
+
+.preorder-workspace .preorder-note-box small {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--po-secondary);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.preorder-workspace .preorder-note-text {
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: var(--po-bg);
+    color: var(--po-dark);
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.preorder-workspace .preorder-proof-panel {
+    padding: 15px;
+    border: 1px solid var(--po-border-strong);
+    border-radius: 12px;
+    background: var(--po-soft);
+}
+
+.preorder-workspace .preorder-proof-image {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border: 1px solid var(--po-border);
+    border-radius: 9px;
+    background: var(--po-white);
+}
+
+.preorder-workspace .alert {
+    border-radius: 10px;
+}
+
+@media (max-width: 767.98px) {
+    .preorder-workspace > .d-flex:first-child,
+    .preorder-workspace > .mb-4:first-child {
+        padding: 20px;
+    }
+
+    .preorder-workspace .card-body {
+        padding: 18px;
+    }
+}
+
+.preorder-page .preorder-detail-head {
+    padding: 26px 30px;
+    border: 1px solid #D3D4D5;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #565656 0%, #000000 100%);
+    color: #FFFFFF;
+}
+
+.preorder-page .preorder-detail-head h1,
+.preorder-page .preorder-detail-head .eyebrow,
+.preorder-page .preorder-detail-head p {
+    color: #FFFFFF !important;
+}
+
+.preorder-page .preorder-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 30px;
+    background: #6A6A6A;
+    color: #FFFFFF;
+    font-size: .82rem;
+    font-weight: 650;
+}
+
+.preorder-page .preorder-form-card,
+.preorder-page .preorder-info-card {
+    padding: 25px;
+    border: 1px solid #D3D4D5;
+    border-radius: 15px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F4F4 100%);
+    box-shadow: 0 10px 26px rgba(0,0,0,.05);
+}
+
+.preorder-page .preorder-form-card h4,
+.preorder-page .preorder-info-card h5 {
+    margin-bottom: 20px;
+    color: #000000;
+    font-weight: 700;
+}
+
+.preorder-page .preorder-detail-grid > div {
+    padding: 14px;
+    border: 1px solid #DDDDDD;
+    border-radius: 10px;
+    background: #F8F9FA;
+}
+
+.preorder-page .preorder-detail-grid small,
+.preorder-page .preorder-shared-note small {
+    display: block;
+    margin-bottom: 5px;
+    color: #6A6A6A;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.preorder-page .preorder-shared-note {
+    padding: 14px 16px;
+    border-left: 4px solid #565656;
+    border-radius: 9px;
+    background: #F5F4F4;
+}
+
+.preorder-page .preorder-shared-note.factory {
+    border-left-color: #000000;
+    background: #D3D4D5;
+}
+
+.preorder-page .preorder-price-row {
+    padding: 13px 0;
+    border-bottom: 1px solid #DDDDDD;
+}
+
+.preorder-page .preorder-price-row:last-of-type {
+    border-bottom: 0;
+}
+
+.preorder-page .form-control {
+    border-color: #D3D4D5;
+    border-radius: 9px;
+}
+
+.preorder-page .form-control:focus {
+    border-color: #565656;
+    box-shadow: 0 0 0 .2rem rgba(86,86,86,.13);
+}
+
+.preorder-page .btn-dark {
+    min-height: 44px;
+    border-radius: 9px;
+    background: #000000;
+    border-color: #000000;
+    font-weight: 650;
+}
+
+.preorder-page .btn-dark:hover {
+    background: #565656;
+    border-color: #565656;
+}
+
+.joymaker-profile-summary h3 { color: #FFFFFF !important; }
+.joymaker-profile-summary > p { color: #D3D4D5 !important; }
