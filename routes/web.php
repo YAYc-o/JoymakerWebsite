@@ -27,7 +27,11 @@ Route::get('/', function () {
     $featuredProducts = ProdukToko::with(['produk.variasi.stokPenjual', 'penjual'])
         ->where('aktif', true)
         ->whereHas('produk.variasi', function ($query) {
-            $query->whereHas('stokPenjual', function ($stock) {
+            $query->where(function ($visible) {
+                $visible->whereNull('produk_toko.ukuran_tampil')->orWhereJsonLength('produk_toko.ukuran_tampil', 0)->orWhereRaw('JSON_CONTAINS(produk_toko.ukuran_tampil, JSON_QUOTE(produk_variasi.ukuran))');
+            })->where(function ($visible) {
+                $visible->whereNull('produk_toko.warna_tampil')->orWhereJsonLength('produk_toko.warna_tampil', 0)->orWhereRaw('JSON_CONTAINS(produk_toko.warna_tampil, JSON_QUOTE(produk_variasi.warna))');
+            })->whereHas('stokPenjual', function ($stock) {
                 $stock->whereColumn('stok_penjual.penjual_user_id', 'produk_toko.penjual_user_id')
                     ->where('stok_penjual.stok', '>', 0);
             });
@@ -86,40 +90,6 @@ foreach ($cartRows as $key => $row) {
 if (count($miniCart) !== count($cartRows)) {
     $miniCartCanCheckout = false;
 }
-
-    foreach ($cartRows as $key => $row) {
-        $listing = ProdukToko::with(['produk', 'penjual'])->find($row['listing_id'] ?? null);
-        $variation = ProdukVariasi::find($row['variasi_id'] ?? null);
-
-        if (!$listing || !$listing->aktif || !$variation || (int) $variation->produk_id !== (int) $listing->produk_id) {
-            $miniCartCanCheckout = false;
-            continue;
-        }
-
-        $stock = StokPenjual::where('penjual_user_id', $listing->penjual_user_id)
-            ->where('variasi_id', $variation->id)
-            ->value('stok') ?? 0;
-
-        $quantity = (int) ($row['jumlah'] ?? 1);
-        if ($stock < 1 || $quantity > $stock) {
-            $miniCartCanCheckout = false;
-        }
-        $subtotal = (int) $listing->harga_jual * $quantity;
-        $miniCart[] = [
-            'key' => $key,
-            'listing' => $listing,
-            'variation' => $variation,
-            'stock' => (int) $stock,
-            'jumlah' => $quantity,
-            'subtotal' => $subtotal,
-        ];
-        $miniCartCount += $quantity;
-        $miniCartTotal += $subtotal;
-    }
-
-    if (count($miniCart) !== count($cartRows)) {
-        $miniCartCanCheckout = false;
-    }
 
     return view('home', compact('featuredProducts', 'miniCart', 'miniCartCount', 'miniCartTotal', 'miniCartCanCheckout'));
 })->name('home');
@@ -185,6 +155,7 @@ Route::middleware(['auth', 'role:penjual'])->prefix('penjual')->name('penjual.')
     Route::get('/riwayat-pembelian/{pesanan}', [PembelianController::class, 'show'])->name('pembelian.show');
     Route::get('/toko', [TokoController::class, 'index'])->name('toko.index');
     Route::patch('/toko/{produkToko}', [TokoController::class, 'update'])->name('toko.update');
+    Route::delete('/toko/stok/{stock}', [TokoController::class, 'destroyStock'])->name('toko.stok.destroy');
     Route::get('/pesanan', [PesananPelangganController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [PesananPelangganController::class, 'show'])->name('pesanan.show');
     Route::patch('/pesanan/{pesanan}', [PesananPelangganController::class, 'update'])->name('pesanan.update');

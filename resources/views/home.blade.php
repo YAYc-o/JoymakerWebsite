@@ -332,12 +332,12 @@
                             </li>
 
                             <li class="">
-                                <a href="#" class="mx-3" data-bs-toggle="offcanvas"
-                                    data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">
-                                    <iconify-icon icon="mdi:cart" class="fs-4 position-relative"></iconify-icon>
-                                    <span class="position-absolute translate-middle badge rounded-circle bg-primary">
-                                        {{ $miniCartCount ?? 0 }}
-                                    </span>
+                                <a href="#" class="mx-3 home-cart-link" data-bs-toggle="offcanvas"
+                                    data-bs-target="#offcanvasCart" aria-controls="offcanvasCart" aria-label="Keranjang belanja">
+                                    <iconify-icon icon="mdi:cart" class="fs-4"></iconify-icon>
+                                    @if(($miniCartCount ?? 0) > 0)
+                                        <span class="home-cart-count">{{ $miniCartCount }}</span>
+                                    @endif
                                 </a>
                             </li>
 
@@ -366,12 +366,12 @@
                     </li>
 
                     <li>
-                        <a href="#" class="me-4" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
-                            aria-controls="offcanvasCart">
-                            <iconify-icon icon="mdi:cart" class="fs-4 me-2 position-relative"></iconify-icon>
-                            <span class="position-absolute translate-middle badge rounded-circle bg-primary">
-                                03
-                            </span>
+                        <a href="#" class="me-4 home-cart-link" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
+                            aria-controls="offcanvasCart" aria-label="Keranjang belanja">
+                            <iconify-icon icon="mdi:cart" class="fs-4 me-2"></iconify-icon>
+                            @if(($miniCartCount ?? 0) > 0)
+                                <span class="home-cart-count">{{ $miniCartCount }}</span>
+                            @endif
                         </a>
                     </li>
 

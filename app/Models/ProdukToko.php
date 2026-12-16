@@ -14,10 +14,14 @@ class ProdukToko extends Model
         'gambar',
         'harga_jual',
         'aktif',
+        'warna_tampil',
+        'ukuran_tampil',
     ];
 
     protected $casts = [
         'aktif' => 'boolean',
+        'warna_tampil' => 'array',
+        'ukuran_tampil' => 'array',
     ];
 
     public function produk()

@@ -24,6 +24,9 @@
                     $stock = $variant->stokPenjual->firstWhere('penjual_user_id', $listing->penjual_user_id);
                     return ['id' => $variant->id, 'warna' => $variant->warna, 'hex' => $variant->warna_hex, 'ukuran' => $variant->ukuran, 'stok' => $stock?->stok ?? 0];
                 })->values();
+                $visibleColors = $listing->warna_tampil ?? $variantData->pluck('warna')->unique()->values()->all();
+                $visibleSizes = $listing->ukuran_tampil ?? $variantData->pluck('ukuran')->unique()->values()->all();
+                $variantData = $variantData->filter(fn($variant) => in_array($variant['warna'], $visibleColors) && in_array($variant['ukuran'], $visibleSizes))->values();
                 $availableColors = $variantData->where('stok', '>', 0)->pluck('warna')->unique();
                 $availableSizes = $variantData->where('stok', '>', 0)->pluck('ukuran')->unique();
             @endphp
@@ -78,6 +81,14 @@ const variantInput = document.getElementById('variasi_id');
 const stockLabel = document.getElementById('stock-label');
 const quantityInput = document.getElementById('jumlah');
 const submitButton = document.getElementById('add-cart');
+const productForm = document.getElementById('product-form');
+let cartSubmitting = false;
+productForm.addEventListener('submit', (event) => {
+    if (cartSubmitting) { event.preventDefault(); return; }
+    cartSubmitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = 'Menambahkan...';
+});
 function updateVariant() {
     const color = document.querySelector('.color-choice:checked')?.value;
     const size = document.querySelector('.size-choice:checked')?.value;

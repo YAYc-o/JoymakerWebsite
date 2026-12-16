@@ -820,18 +820,6 @@ body:has(.joymaker-customer-page) .joymaker-customer-navbar img {
     width: auto;
 }
 
-@media (max-width: 575.98px) {
-    body:has(.joymaker-customer-page) .joymaker-customer-navbar .container {
-        align-items: flex-start !important;
-    }
-
-    body:has(.joymaker-customer-page) .joymaker-customer-navbar .container > div {
-        width: 100%;
-        justify-content: space-between;
-        gap: 9px !important;
-    }
-}
-
 .joymaker-customer-page .text-success,
 .joymaker-customer-page .text-danger,
 .joymaker-customer-page .text-warning,
@@ -1221,3 +1209,161 @@ body:has(.joymaker-customer-page) .joymaker-customer-navbar img {
 
 .joymaker-profile-summary h3 { color: #FFFFFF !important; }
 .joymaker-profile-summary > p { color: #D3D4D5 !important; }
+
+
+@media (max-width: 575.98px) {
+    body:has(.joymaker-customer-page) .joymaker-customer-navbar {
+        padding: 10px 0 !important;
+    }
+
+    body:has(.joymaker-customer-page) .joymaker-customer-navbar .container {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: center !important;
+        flex-wrap: nowrap !important;
+        gap: 12px !important;
+    }
+
+    body:has(.joymaker-customer-page) .joymaker-customer-navbar .container > a {
+        display: flex !important;
+        align-items: center !important;
+        align-self: flex-start !important;
+        margin: 0 !important;
+    }
+
+    body:has(.joymaker-customer-page) .joymaker-customer-navbar .container > div {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        gap: 17px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        padding: 4px 0 7px !important;
+        white-space: nowrap !important;
+        scrollbar-width: none;
+    }
+
+    body:has(.joymaker-customer-page) .joymaker-customer-navbar .container > div::-webkit-scrollbar {
+        display: none;
+    }
+
+    body:has(.joymaker-customer-page) .joymaker-customer-navbar .container > div > a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        line-height: 1.4 !important;
+        padding: 4px 0 !important;
+        margin: 0 !important;
+        vertical-align: middle !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .joymaker-customer-navbar .container > div {
+        align-items: center !important;
+    }
+
+    .joymaker-customer-navbar .container > div > a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 32px !important;
+        line-height: 1 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        vertical-align: middle !important;
+    }
+
+    .joymaker-customer-navbar .container > div > a i,
+    .joymaker-customer-navbar .container > div > a svg,
+    .joymaker-customer-navbar .container > div > a iconify-icon {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        vertical-align: middle !important;
+        line-height: 1 !important;
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .joymaker-customer-navbar .container > div {
+        align-items: center !important;
+    }
+
+    .joymaker-customer-navbar .container > div > a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        min-height: 36px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        line-height: 1 !important;
+        vertical-align: middle !important;
+    }
+
+    .joymaker-customer-navbar .container > div > a i,
+    .joymaker-customer-navbar .container > div > a svg,
+    .joymaker-customer-navbar .container > div > a iconify-icon {
+        display: block !important;
+        width: 18px;
+        height: 18px;
+        margin: 0 !important;
+        line-height: 1 !important;
+        vertical-align: middle !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .main-menu > .container > .container.d-lg-none a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        vertical-align: middle;
+    }
+
+    .main-menu > .container > .container.d-lg-none a iconify-icon {
+        display: block !important;
+        position: relative;
+        top: 0 !important;
+        transform: none !important;
+        line-height: 1 !important;
+        vertical-align: middle;
+    }
+
+    .main-menu > .container > .container.d-lg-none a.home-cart-link {
+        align-self: center !important;
+        height: 38px !important;
+        min-height: 38px !important;
+    }
+
+    .main-menu > .container > .container.d-lg-none a.home-cart-link iconify-icon {
+        top: 0 !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .main-menu > .container > .container.d-lg-none a:has(svg) {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        padding: 0 !important;
+        line-height: 1 !important;
+    }
+
+    .main-menu > .container > .container.d-lg-none a svg {
+        display: block !important;
+        width: 21px !important;
+        height: 21px !important;
+        flex-shrink: 0;
+        margin: 0 !important;
+        vertical-align: middle;
+    }
+}
