@@ -51,8 +51,12 @@ class PreorderController extends Controller
         ];
 
         if ($data['status'] === 'disetujui') {
-            $update['total_harga'] = (int) $data['total_harga'];
-            $update['dp'] = (int) ceil($data['total_harga'] / 2);
+            $hargaAwal = (int) $data['total_harga'];
+            $diskon = (int) floor($hargaAwal * 0.10);
+            $hargaSetelahDiskon = $hargaAwal - $diskon;
+            $update['diskon'] = $diskon;
+            $update['total_harga'] = $hargaSetelahDiskon;
+            $update['dp'] = (int) ceil($hargaSetelahDiskon / 2);
         }
 
         if ($data['status'] === 'dp_terverifikasi') {

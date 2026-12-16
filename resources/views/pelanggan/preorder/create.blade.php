@@ -35,8 +35,8 @@
                         <div class="col-md-6"><label class="form-label" for="jenis_bahan">Jenis bahan</label><input class="form-control" id="jenis_bahan" name="jenis_bahan" value="{{ old('jenis_bahan') }}" placeholder="Contoh: Cotton Combed 24s" required></div>
                         <div class="col-md-6"><label class="form-label" for="warna">Warna</label><input class="form-control" id="warna" name="warna" value="{{ old('warna') }}" placeholder="Contoh: Hitam, Navy" required></div>
                         <div class="col-md-6"><label class="form-label" for="ukuran">Ukuran</label><input class="form-control" id="ukuran" name="ukuran" value="{{ old('ukuran') }}" placeholder="Contoh: S, M, L, XL atau custom" required></div>
-                        <div class="col-md-6"><label class="form-label" for="jumlah">Jumlah pesanan (pcs)</label><input type="number" min="1" max="10000" class="form-control" id="jumlah" name="jumlah" value="{{ old('jumlah', 12) }}" required></div>
-                        <div class="col-12"><label class="form-label" for="deskripsi">Deskripsi</label><textarea class="form-control" id="deskripsi" name="deskripsi" rows="5" placeholder="Tuliskan keterangan tambahan pesanan jika ada.">{{ old('deskripsi') }}</textarea></div>
+                        <div class="col-md-6"><label class="form-label" for="jumlah">Jumlah pesanan (pcs)</label><input type="number" min="12" step="1" class="form-control" id="jumlah" name="jumlah" value="{{ old('jumlah', 12) }}" required><small class="text-secondary">Minimal 12 pcs. Pesanan 12 pcs atau lebih mendapat diskon grosir 10%.</small></div>
+                        <div class="col-12"><label class="form-label" for="deskripsi">Deskripsi</label><textarea class="form-control" id="deskripsi" name="deskripsi" rows="5" placeholder="Tuliskan keterangan tambahan pesanan jika ada." required>{{ old('deskripsi') }}</textarea></div>
                     </div>
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
                         <a href="{{ route('pelanggan.katalog') }}" class="btn btn-outline-dark px-4">Kembali ke Katalog</a>

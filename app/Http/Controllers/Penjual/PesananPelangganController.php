@@ -36,20 +36,10 @@ class PesananPelangganController extends Controller
         abort_unless((int) $pesanan->penjual_user_id === (int) auth()->id(), 403);
 
         $data = $request->validate([
-            'status' => ['required', Rule::in(['diproses', 'dikirim', 'selesai', 'batal', 'pembayaran_ditolak'])],
+            'status' => ['required', Rule::in(['diproses', 'dikirim', 'selesai', 'batal'])],
         ]);
 
-        if ($pesanan->metode_pembayaran === 'transfer_manual' && $data['status'] === 'diproses' && (!$pesanan->bukti_transfer || $pesanan->status !== 'menunggu_verifikasi')) {
-            return back()->withErrors(['status' => 'Periksa dan verifikasi bukti transfer pelanggan terlebih dahulu.']);
-        }
-        if ($pesanan->metode_pembayaran === 'transfer_manual' && in_array($data['status'], ['dikirim', 'selesai'], true) && !in_array($pesanan->status, ['diproses', 'dikirim'], true)) {
-            return back()->withErrors(['status' => 'Pesanan transfer harus diverifikasi dan diproses terlebih dahulu.']);
-        }
-        if ($pesanan->metode_pembayaran === 'transfer_manual' && $data['status'] === 'pembayaran_ditolak' && $pesanan->status !== 'menunggu_verifikasi') {
-            return back()->withErrors(['status' => 'Tidak ada bukti pembayaran yang menunggu verifikasi.']);
-        }
-
-        if (in_array($pesanan->status, ['selesai', 'batal'], true)) {
+        if ($pesanan->status === 'selesai' || $pesanan->status === 'batal') {
             return back()->withErrors(['status' => 'Pesanan yang sudah selesai atau dibatalkan tidak dapat diubah.']);
         }
 

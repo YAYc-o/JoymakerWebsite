@@ -1367,3 +1367,21 @@ body:has(.joymaker-customer-page) .joymaker-customer-navbar img {
         vertical-align: middle;
     }
 }
+
+
+/* Perbaikan scroll horizontal tabel Pesanan Saya pada layar kecil */
+.customer-orders .customer-orders-table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+}
+.customer-orders .customer-orders-table .table {
+    min-width: 760px;
+    width: max-content;
+    margin-bottom: 0;
+}

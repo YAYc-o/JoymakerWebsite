@@ -35,7 +35,7 @@ class PreorderController extends Controller
             'warna' => ['required', 'string', 'max:60'],
             'ukuran' => ['required', 'string', 'max:20'],
             'deskripsi' => ['required', 'string', 'max:2000'],
-            'jumlah' => ['required', 'integer', 'min:1', 'max:10000'],
+            'jumlah' => ['required', 'integer', 'min:12'],
         ]);
 
         abort_unless(User::whereKey($data['penjual_user_id'])->where('role', 'penjual')->exists(), 422);

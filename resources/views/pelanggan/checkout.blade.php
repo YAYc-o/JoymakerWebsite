@@ -36,14 +36,7 @@
                     </div>
                 @endforeach
                 <hr>
-                <div class="d-flex justify-content-between"><span>Jumlah kaos</span><span>{{ $jumlah }} pcs</span></div>
-                <div class="d-flex justify-content-between mt-2"><span>Subtotal</span><span>Rp {{ number_format($totalAwal, 0, ',', '.') }}</span></div>
-                @if($diskon > 0)
-                    <div class="d-flex justify-content-between mt-2 text-success"><span>Diskon grosir (10%)</span><span>- Rp {{ number_format($diskon, 0, ',', '.') }}</span></div>
-                @endif
-                <hr>
                 <div class="d-flex justify-content-between checkout-grand-total"><span>Total</span><span>Rp {{ number_format($total, 0, ',', '.') }}</span></div>
-                <p class="small text-secondary mt-2 mb-0">Diskon 10% otomatis berlaku jika membeli minimal 12 pcs dari satu penjual.</p>
             </div>
         </div>
     </div>

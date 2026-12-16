@@ -60,7 +60,11 @@
             <div class="preorder-info-card">
                 <h5>Pembayaran</h5>
                 <div class="preorder-price-row">
-                    <span>Total harga</span>
+                    <span>Diskon grosir (10%)</span>
+                    <strong>{{ $preorder->diskon ? '- Rp ' . number_format($preorder->diskon, 0, ',', '.') : '-' }}</strong>
+                </div>
+                <div class="preorder-price-row">
+                    <span>Total setelah diskon</span>
                     <strong>{{ $preorder->total_harga ? 'Rp ' . number_format($preorder->total_harga, 0, ',', '.') : 'Menunggu penawaran' }}</strong>
                 </div>
                 <div class="preorder-price-row">

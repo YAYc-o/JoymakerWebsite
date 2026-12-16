@@ -17,6 +17,7 @@ class Preorder extends Model
         'deskripsi',
         'jumlah',
         'total_harga',
+        'diskon',
         'dp',
         'status',
         'catatan_penjual',
