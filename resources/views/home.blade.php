@@ -394,7 +394,7 @@
                 <div class="col-md-6 col-lg-5 offset-md-2 text-center bg-black p-5">
                     <h2 class="display-1 banner-text text-uppercase text-white mt-3">Grosir Kaos Polos</h2>
                     <p class="text-uppercase text-white mb-4">Temukan berbagai pilihan kaos polos dengan bahan nyaman, warna beragam, dan kualitas yang cocok untuk setiap aktivitas.</p>
-                    <a href="#" class="btn btn-outline-light btn-wrap">
+                    <a href="{{ route('pelanggan.katalog') }}" class="btn btn-outline-light btn-wrap">
                         Mulai Belanja <i class="icon icon-arrow-io fs-5 align-text-bottom"></i>
                     </a>
                 </div>

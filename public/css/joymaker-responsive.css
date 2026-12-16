@@ -538,3 +538,216 @@
         max-width: 92vw;
     }
 }
+
+
+/* ---------------------------------------------------------
+   HOMEPAGE MOBILE POLISH
+   Correct selectors for the actual navbar HTML structure.
+--------------------------------------------------------- */
+@media (max-width: 767.98px) {
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    /* Keep the header compact and prevent the icon row wrapping. */
+    nav.main-menu.navbar.fixed-top {
+        min-height: 68px;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 8px 0 !important;
+        background: rgba(255,255,255,.97);
+        box-shadow: 0 2px 14px rgba(0,0,0,.06);
+    }
+
+    nav.main-menu.navbar.fixed-top > .container:first-child {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0 14px;
+        display: flex;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    nav.main-menu .main-logo {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    nav.main-menu .main-logo img {
+        width: auto;
+        max-width: clamp(105px, 34vw, 145px);
+        max-height: 40px;
+        object-fit: contain;
+    }
+
+    nav.main-menu .navbar-toggler {
+        flex: 0 0 auto;
+        margin: 0 0 0 6px;
+        padding: 5px 8px;
+        border: 1px solid #dedede;
+        border-radius: 7px;
+    }
+
+    nav.main-menu > .container.d-lg-none {
+        position: absolute;
+        top: 50%;
+        right: 58px;
+        width: auto !important;
+        max-width: none;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: translateY(-50%);
+        display: block !important;
+    }
+
+    nav.main-menu > .container.d-lg-none > div {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        min-height: 36px;
+        margin: 0 !important;
+    }
+
+    nav.main-menu > .container.d-lg-none ul {
+        display: flex;
+        align-items: center;
+        gap: clamp(7px, 2.5vw, 15px);
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    nav.main-menu > .container.d-lg-none li {
+        display: flex;
+        align-items: center;
+    }
+
+    nav.main-menu > .container.d-lg-none a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        min-width: 30px;
+        min-height: 34px;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    nav.main-menu > .container.d-lg-none a iconify-icon {
+        display: block;
+        margin: 0 !important;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    /* Hero: let the content determine its height; never crop the heading. */
+    #hero {
+        min-height: 0;
+        background-position: center;
+        background-size: cover;
+        padding-top: 68px;
+    }
+
+    #hero > .container.padding-large {
+        width: 100%;
+        max-width: 100%;
+        padding: 34px 16px 30px !important;
+    }
+
+    #hero .row {
+        margin: 0;
+        justify-content: center;
+    }
+
+    #hero .row > .col-md-6.col-lg-5 {
+        width: 100%;
+        max-width: 540px;
+        margin: 0 auto;
+        padding: 28px 20px !important;
+        background: rgba(0,0,0,.88);
+    }
+
+    #hero .banner-text,
+    #hero h2.banner-text {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 18px !important;
+        font-size: clamp(27px, 7.2vw, 39px) !important;
+        line-height: 1.16 !important;
+        letter-spacing: -.035em !important;
+        font-weight: 700;
+        overflow-wrap: normal;
+        word-break: normal;
+        text-align: center;
+    }
+
+    #hero p {
+        margin: 0 auto 22px !important;
+        max-width: 430px;
+        font-size: clamp(13px, 3.5vw, 15px) !important;
+        line-height: 1.7 !important;
+        letter-spacing: .01em;
+        text-align: center;
+    }
+
+    #hero .btn-outline-light {
+        min-height: 48px;
+        padding: 12px 20px !important;
+        font-size: 12px;
+        letter-spacing: .1em;
+        white-space: normal;
+    }
+
+    #hero .btn-wrap {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* More comfortable spacing below the hero. */
+    #service.padding-medium,
+    #category.padding-medium {
+        padding-top: 38px !important;
+        padding-bottom: 38px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    nav.main-menu .main-logo img {
+        max-width: 100px;
+    }
+
+    nav.main-menu > .container.d-lg-none {
+        right: 52px;
+    }
+
+    nav.main-menu > .container.d-lg-none ul {
+        gap: 5px;
+    }
+
+    nav.main-menu > .container.d-lg-none a {
+        width: 26px;
+        min-width: 26px;
+    }
+
+    nav.main-menu > .container.d-lg-none a iconify-icon {
+        font-size: 18px;
+    }
+
+    #hero .row > .col-md-6.col-lg-5 {
+        padding: 24px 16px !important;
+    }
+
+    #hero .banner-text,
+    #hero h2.banner-text {
+        font-size: clamp(25px, 7.5vw, 30px) !important;
+    }
+}
