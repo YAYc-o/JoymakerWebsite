@@ -27,9 +27,20 @@ class CheckoutController extends Controller
             }
         }
 
-        $total = collect($items)->sum('subtotal');
+        $grouped = collect($items)->groupBy(fn ($item) => $item['listing']->penjual_user_id);
+        $totalAwal = (int) collect($items)->sum('subtotal');
+        $jumlah = (int) collect($items)->sum('jumlah');
+        $diskon = 0;
+        foreach ($grouped as $sellerItems) {
+            $jumlahPenjual = (int) $sellerItems->sum('jumlah');
+            $subtotalPenjual = (int) $sellerItems->sum('subtotal');
+            if ($jumlahPenjual >= 12) {
+                $diskon += (int) round($subtotalPenjual * 0.10);
+            }
+        }
+        $total = $totalAwal - $diskon;
 
-        return view('pelanggan.checkout', compact('items', 'total'));
+        return view('pelanggan.checkout', compact('items', 'total', 'totalAwal', 'diskon', 'jumlah'));
     }
 
     public function store(Request $request)
@@ -60,6 +71,7 @@ class CheckoutController extends Controller
 
             foreach ($groups as $sellerId => $rows) {
                 $orderTotal = 0;
+                $orderQuantity = 0;
                 $prepared = [];
 
                 foreach ($rows as [$row, $listing]) {
@@ -76,9 +88,11 @@ class CheckoutController extends Controller
                     }
                     $subtotal = $listing->harga_jual * $row['jumlah'];
                     $orderTotal += $subtotal;
+                    $orderQuantity += (int) $row['jumlah'];
                     $prepared[] = [$row, $listing, $variation, $stock, $subtotal];
                 }
 
+                $discountAmount = $orderQuantity >= 12 ? (int) round($orderTotal * 0.10) : 0;
                 $order = PesananPelanggan::create([
                     'nomor_pesanan' => 'JMK-' . now()->format('ymd') . '-' . Str::upper(Str::random(6)),
                     'pelanggan_user_id' => auth()->id(),
@@ -87,8 +101,9 @@ class CheckoutController extends Controller
                     'telepon_penerima' => $data['telepon_penerima'],
                     'alamat_pengiriman' => $data['alamat_pengiriman'],
                     'metode_pembayaran' => $data['metode_pembayaran'],
-                    'status' => 'pending',
-                    'total_harga' => $orderTotal,
+                    'status' => $data['metode_pembayaran'] === 'transfer_manual' ? 'menunggu_pembayaran' : 'pending',
+                    'total_harga' => $orderTotal - $discountAmount,
+                    'diskon' => $discountAmount,
                     'catatan' => $data['catatan'] ?? null,
                 ]);
 
@@ -112,7 +127,7 @@ class CheckoutController extends Controller
 
         session()->forget('keranjang');
 
-        return redirect()->route('pelanggan.pesanan.index')->with('success', 'Pesanan berhasil dibuat. Penjual akan memproses pesanan Anda.');
+        return redirect()->route('pelanggan.pesanan.index')->with('success', 'Pesanan berhasil dibuat. ' . ($data['metode_pembayaran'] === 'transfer_manual' ? 'Silakan lakukan transfer dan unggah bukti pembayaran sebelum pesanan diproses.' : 'Penjual akan memproses pesanan Anda.'));
     }
 
     private function cartDetails(): array

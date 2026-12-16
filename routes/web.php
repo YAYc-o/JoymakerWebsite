@@ -122,6 +122,7 @@ Route::middleware(['auth', 'role:pelanggan'])->prefix('akun')->name('pelanggan.'
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/pesanan', [RiwayatPesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [RiwayatPesananController::class, 'show'])->name('pesanan.show');
+    Route::post('/pesanan/{pesanan}/bukti-transfer', [RiwayatPesananController::class, 'uploadBukti'])->name('pesanan.bukti-transfer');
     Route::get('/preorder', [PelangganPreorderController::class, 'index'])->name('preorder.index');
     Route::get('/preorder/buat', [PelangganPreorderController::class, 'create'])->name('preorder.create');
     Route::post('/preorder', [PelangganPreorderController::class, 'store'])->name('preorder.store');

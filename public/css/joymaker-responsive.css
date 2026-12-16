@@ -751,3 +751,25 @@
         font-size: clamp(25px, 7.5vw, 30px) !important;
     }
 }
+
+
+/* Customer order tables: keep horizontal scrolling inside the table area. */
+.customer-orders-table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+.customer-orders-table > table {
+    min-width: 720px;
+    width: max-content;
+    max-width: none;
+    white-space: nowrap;
+}
+.customer-orders { min-width: 0; }
+.customer-orders .row,
+.customer-orders .card,
+.customer-orders .order-info-card { min-width: 0; }

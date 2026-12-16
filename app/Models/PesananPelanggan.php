@@ -18,6 +18,8 @@ class PesananPelanggan extends Model
         'metode_pembayaran',
         'status',
         'total_harga',
+        'diskon',
+        'bukti_transfer',
         'catatan',
     ];
 
