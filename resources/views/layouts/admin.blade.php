@@ -18,6 +18,7 @@
     <!-- Spark Admin CSS -->
     <link rel="stylesheet" href="{{ asset('admin-assets/css/main.css') }}">
     <link rel="stylesheet" href="{{ asset('admin-assets/css/joymaker-admin-ui.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/joymaker-responsive.css') }}">
 </head>
 
 <body class="joymaker-admin" data-bs-theme="light">
